@@ -366,7 +366,33 @@
     flex-direction: column;
     gap: 10px;
     max-height: 92dvh;
+    overflow: hidden;
+  }
+
+  .rank-modal .modal-box {
     overflow-y: auto;
+  }
+
+  .modal-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-scroll > *,
+  .rank-modal .modal-box > * {
+    flex-shrink: 0;
+  }
+
+  .modal-footer {
+    flex-shrink: 0;
+    padding-top: 8px;
+    border-top: 1.5px solid rgba(22, 38, 61, 0.12);
   }
 
   /* Result Hero */
@@ -376,24 +402,49 @@
     border: 2.5px solid var(--ink);
     padding: 14px 14px 12px;
     color: #FFFFFF;
-    background: linear-gradient(135deg, #1D7CE8 0%, #4FB2FF 100%);
-    box-shadow: 0 6px 16px rgba(22, 38, 61, 0.18);
+    background: linear-gradient(135deg, #1668D6 0%, #3C9AEF 55%, #65C3FF 100%);
+    box-shadow: 0 6px 16px rgba(22, 38, 61, 0.2);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 10px;
     overflow: hidden;
   }
 
+  .res-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 86% 24%, rgba(255, 255, 255, 0.28) 0%, transparent 48%),
+      repeating-linear-gradient(
+        -24deg,
+        rgba(255, 255, 255, 0.06) 0px,
+        rgba(255, 255, 255, 0.06) 10px,
+        transparent 10px,
+        transparent 22px
+      );
+    pointer-events: none;
+  }
+
   .res-hero.burst {
-    background: linear-gradient(135deg, #C92A2A 0%, #F76707 100%);
+    background: linear-gradient(135deg, #B81D24 0%, #E03131 55%, #F76707 100%);
+  }
+
+  .res-hero-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
 
   .res-hero-left {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 6px;
     min-width: 0;
+    flex: 1;
     z-index: 1;
   }
 
@@ -407,8 +458,8 @@
   .res-outcome {
     font-size: 12px;
     font-weight: 900;
-    letter-spacing: 0.04em;
-    padding: 2px 9px;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
     border-radius: 999px;
     background: var(--ink);
     color: #FFD43B;
@@ -417,10 +468,11 @@
   .res-new-badge {
     font-size: 11px;
     font-weight: 900;
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 999px;
     background: #FFD43B;
     color: var(--ink);
+    box-shadow: 0 2px 6px rgba(22, 38, 61, 0.25);
     display: none;
   }
 
@@ -429,51 +481,74 @@
     align-items: center;
   }
 
+  .res-score-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 6px 12px 7px;
+    border-radius: 14px;
+    background: rgba(22, 38, 61, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 2px 6px rgba(22, 38, 61, 0.22);
+  }
+
+  .res-score-caption {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+
   .res-score-row {
     display: flex;
     align-items: baseline;
     gap: 4px;
-    line-height: 1.05;
+    line-height: 1.08;
+    white-space: nowrap;
   }
 
   .res-score-num {
-    font-size: 38px;
+    font-size: clamp(26px, 7.6vw, 38px);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 3px 0 rgba(22, 38, 61, 0.45);
+    text-shadow: 0 3px 0 rgba(22, 38, 61, 0.48);
   }
 
   .res-score-unit {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 900;
     color: #FFD43B;
-    text-shadow: 0 2px 0 rgba(22, 38, 61, 0.45);
+    text-shadow: 0 2px 0 rgba(22, 38, 61, 0.48);
   }
 
   .res-title-pill {
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
-    margin-top: 2px;
+    max-width: 100%;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     color: var(--ink);
     border: 2px solid var(--ink);
     font-size: 12px;
     font-weight: 900;
+    line-height: 1.25;
   }
 
   .res-stamp {
-    width: 72px;
-    height: 72px;
+    width: 68px;
+    height: 68px;
     border-radius: 999px;
     border: 4px solid #FFFFFF;
-    box-shadow: 0 6px 14px rgba(22, 38, 61, 0.34);
+    box-shadow: 0 6px 14px rgba(22, 38, 61, 0.36);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 900;
     flex-shrink: 0;
     transform: rotate(8deg);
@@ -481,7 +556,106 @@
   }
 
   .res-stamp.small-txt {
-    font-size: 22px;
+    font-size: 21px;
+  }
+
+  .res-progress-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .res-progress-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.96);
+  }
+
+  .res-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(22, 38, 61, 0.34);
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    overflow: hidden;
+  }
+
+  .res-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #FFD43B 0%, #FFF3BF 100%);
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Result Section Tabs */
+  .res-view-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #EDF5FF;
+    padding: 4px;
+    border-radius: 13px;
+    border: 1.5px solid rgba(22, 38, 61, 0.12);
+  }
+
+  .res-view-tab {
+    height: 34px;
+    padding: 0 6px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .res-view-tab.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(22, 38, 61, 0.18);
+  }
+
+  .res-tab-badge {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #FFD43B;
+    color: var(--ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: none;
+  }
+
+  .res-tab-badge.show {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .res-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .res-panel.hidden {
+    display: none;
   }
 
   .res-stamp.slam {
@@ -585,6 +759,8 @@
     cursor: pointer;
     padding: 2px 4px;
     text-decoration: underline;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .name-form {
@@ -963,76 +1139,106 @@
   <div class="footer-credit">余白ラボ (@yohakulabo_ai)</div>
 </div>
 
-<!-- Result Modal (Arcade Score + Name Entry + Embedded TOP5 + 16:9 Share Card) -->
+<!-- Result Modal (Arcade Score + Progress + Tabbed Card/TOP5 + Sticky Actions) -->
 <div class="result-modal" id="resultModal" role="dialog" aria-modal="true" aria-label="プレイ結果">
   <div class="modal-box">
-    <div class="res-hero" id="resHero">
-      <div class="res-hero-left">
-        <div class="res-outcome-row">
-          <span class="res-outcome" id="resOutcome">CLEAR!</span>
-          <span class="res-new-badge" id="resNewBadge">🏆 NEW RECORD!</span>
+    <div class="modal-scroll" id="resultModalScroll">
+      <div class="res-hero" id="resHero">
+        <div class="res-hero-top">
+          <div class="res-hero-left">
+            <div class="res-outcome-row">
+              <span class="res-outcome" id="resOutcome">CLEAR!</span>
+              <span class="res-new-badge" id="resNewBadge">🏆 NEW RECORD!</span>
+            </div>
+            <div class="res-score-box">
+              <span class="res-score-caption">TOTAL SCORE</span>
+              <div class="res-score-row">
+                <span class="res-score-num" id="resScoreNum">0</span>
+                <span class="res-score-unit">pt</span>
+              </div>
+            </div>
+            <div class="res-title-pill" id="resTitlePill">⚡ 爆速じゃんけん王</div>
+          </div>
+          <div class="res-stamp" id="resStamp">S</div>
         </div>
-        <div class="res-score-row">
-          <span class="res-score-num" id="resScoreNum">0</span>
-          <span class="res-score-unit">pt</span>
-        </div>
-        <div class="res-title-pill" id="resTitlePill">⚡ 爆速じゃんけん王</div>
-      </div>
-      <div class="res-stamp" id="resStamp">S</div>
-    </div>
-
-    <div class="res-stats-grid">
-      <div class="res-stat-card">
-        <div class="res-stat-lbl">⏱ タイム</div>
-        <div class="res-stat-val" id="resStatTime">0.0秒</div>
-      </div>
-      <div class="res-stat-card">
-        <div class="res-stat-lbl">🎯 手数</div>
-        <div class="res-stat-val" id="resStatTurns">0手</div>
-      </div>
-      <div class="res-stat-card">
-        <div class="res-stat-lbl" id="resStatThirdLbl">💥 最多同時</div>
-        <div class="res-stat-val" id="resStatThirdVal">0本</div>
-      </div>
-    </div>
-    <div class="res-bonuses" id="resBonuses"></div>
-
-    <div class="name-prompt" id="namePrompt">
-      <div class="name-prompt-top">
-        <span class="name-prompt-title" id="namePromptTitle">🏆 ランキングに表示する名前を入れますか？</span>
-        <button class="name-skip-btn" id="nameSkipBtn" type="button">入れない</button>
-      </div>
-      <div class="name-form">
-        <input class="name-input" id="playerNameInput" type="text" maxlength="12" placeholder="名前を入力（例：じゃんけん王）" autocomplete="nickname">
-        <button class="name-save-btn" id="saveNameBtn" type="button">登録</button>
-      </div>
-    </div>
-
-    <div class="res-rank-box">
-      <div class="res-rank-head">
-        <span class="res-rank-title">🏆 スコアランキング TOP5</span>
-        <div class="rank-tabs compact">
-          <button class="rank-tab active" id="resTabFree" type="button">∞ フリー</button>
-          <button class="rank-tab" id="resTabDaily" type="button">📅 今日</button>
+        <div class="res-progress-wrap">
+          <div class="res-progress-meta">
+            <span id="resNextLabel">次のランクまで</span>
+            <span id="resBestLabel">BEST 0 pt</span>
+          </div>
+          <div class="res-progress-track">
+            <div class="res-progress-fill" id="resProgressFill"></div>
+          </div>
         </div>
       </div>
-      <div class="rank-list" id="resRankList"></div>
+
+      <div class="res-stats-grid">
+        <div class="res-stat-card">
+          <div class="res-stat-lbl">⏱ タイム</div>
+          <div class="res-stat-val" id="resStatTime">0.0秒</div>
+        </div>
+        <div class="res-stat-card">
+          <div class="res-stat-lbl">🎯 手数</div>
+          <div class="res-stat-val" id="resStatTurns">0手</div>
+        </div>
+        <div class="res-stat-card">
+          <div class="res-stat-lbl" id="resStatThirdLbl">💥 最多同時</div>
+          <div class="res-stat-val" id="resStatThirdVal">0本</div>
+        </div>
+      </div>
+      <div class="res-bonuses" id="resBonuses"></div>
+
+      <div class="res-view-tabs" role="tablist" aria-label="リザルト詳細切り替え">
+        <button class="res-view-tab active" id="resViewCardBtn" type="button" role="tab" aria-selected="true">📸 カード &amp; 名前</button>
+        <button class="res-view-tab" id="resViewRankBtn" type="button" role="tab" aria-selected="false">
+          <span>🏆 ランキング</span>
+          <span class="res-tab-badge" id="resRankBadge"></span>
+        </button>
+      </div>
+
+      <div class="res-panel" id="resPanelCard">
+        <div class="name-prompt" id="namePrompt">
+          <div class="name-prompt-top">
+            <span class="name-prompt-title" id="namePromptTitle">🏆 ランキングに表示する名前を入れますか？</span>
+            <button class="name-skip-btn" id="nameSkipBtn" type="button">入れない</button>
+          </div>
+          <div class="name-form">
+            <input class="name-input" id="playerNameInput" type="text" maxlength="12" placeholder="名前を入力（例：じゃんけん王）" autocomplete="nickname">
+            <button class="name-save-btn" id="saveNameBtn" type="button">登録</button>
+          </div>
+        </div>
+
+        <div class="share-preview-wrap">
+          <div class="share-preview-label">
+            <span>📸 X共有用カード（16:9）</span>
+            <span>名前・スコア連動</span>
+          </div>
+          <div class="card-preview">
+            <canvas id="resultCardCanvas" width="1200" height="675"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-panel hidden" id="resPanelRank">
+        <div class="res-rank-box">
+          <div class="res-rank-head">
+            <span class="res-rank-title">🏆 スコアランキング TOP5</span>
+            <div class="rank-tabs compact">
+              <button class="rank-tab active" id="resTabFree" type="button">∞ フリー</button>
+              <button class="rank-tab" id="resTabDaily" type="button">📅 今日</button>
+            </div>
+          </div>
+          <div class="rank-list" id="resRankList"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="share-preview-wrap">
-      <div class="share-preview-label">
-        <span>📸 X共有用カード（16:9）</span>
-        <span>名前・スコア連動</span>
+    <div class="modal-footer">
+      <div class="modal-btns">
+        <button class="btn btn-main" id="retryBtn" type="button">🔄 もう一回</button>
+        <button class="btn" id="savePngBtn" type="button">🖼️ 画像保存</button>
+        <button class="btn btn-x" id="shareXBtn" type="button">𝕏 シェア</button>
       </div>
-      <div class="card-preview">
-        <canvas id="resultCardCanvas" width="1200" height="675"></canvas>
-      </div>
-    </div>
-
-    <div class="modal-btns">
-      <button class="btn btn-main" id="retryBtn" type="button">🔄 もう一回</button>
-      <button class="btn" id="savePngBtn" type="button">🖼️ 画像保存</button>
-      <button class="btn btn-x" id="shareXBtn" type="button">𝕏 シェア</button>
     </div>
   </div>
 </div>
@@ -1091,12 +1297,21 @@
   const chipScissors = document.getElementById('chipScissors');
   const chipPaper = document.getElementById('chipPaper');
   const resultModal = document.getElementById('resultModal');
+  const resultModalScroll = document.getElementById('resultModalScroll');
   const resHero = document.getElementById('resHero');
   const resOutcome = document.getElementById('resOutcome');
   const resNewBadge = document.getElementById('resNewBadge');
   const resScoreNum = document.getElementById('resScoreNum');
   const resTitlePill = document.getElementById('resTitlePill');
   const resStamp = document.getElementById('resStamp');
+  const resNextLabel = document.getElementById('resNextLabel');
+  const resBestLabel = document.getElementById('resBestLabel');
+  const resProgressFill = document.getElementById('resProgressFill');
+  const resViewCardBtn = document.getElementById('resViewCardBtn');
+  const resViewRankBtn = document.getElementById('resViewRankBtn');
+  const resRankBadge = document.getElementById('resRankBadge');
+  const resPanelCard = document.getElementById('resPanelCard');
+  const resPanelRank = document.getElementById('resPanelRank');
   const resStatTime = document.getElementById('resStatTime');
   const resStatTurns = document.getElementById('resStatTurns');
   const resStatThirdLbl = document.getElementById('resStatThirdLbl');
@@ -2312,14 +2527,21 @@
     g.fillStyle = isClear ? '#FFD43B' : '#FFFFFF';
     g.fillText(statusTxt, rx, 114);
 
-    // Score Number (Huge!)
+    // Score Number (Huge, auto-fit so it never overlaps Rank Emblem)
     const scoreStr = `${stats.score.toLocaleString()}`;
-    g.font = '900 98px sans-serif';
-    g.lineWidth = 14;
+    let scoreFontSize = 98;
+    g.font = `900 ${scoreFontSize}px sans-serif`;
+    const maxScoreW = 360;
+    while (g.measureText(scoreStr).width > maxScoreW && scoreFontSize > 56) {
+      scoreFontSize -= 4;
+      g.font = `900 ${scoreFontSize}px sans-serif`;
+    }
+    const scoreY = 166 + (98 - scoreFontSize) * 0.55;
+    g.lineWidth = Math.max(10, Math.round(scoreFontSize * 0.14));
     g.strokeStyle = '#16263D';
-    g.strokeText(scoreStr, rx, 166);
+    g.strokeText(scoreStr, rx, scoreY);
     g.fillStyle = '#FFFFFF';
-    g.fillText(scoreStr, rx, 166);
+    g.fillText(scoreStr, rx, scoreY);
 
     const scoreW = g.measureText(scoreStr).width;
     g.font = '900 34px sans-serif';
@@ -2527,6 +2749,48 @@
     showToast(`ランキング名を「${finalName}」にしました`);
   }
 
+  function setResultViewTab(tab) {
+    const isCard = tab === 'card';
+    resViewCardBtn.classList.toggle('active', isCard);
+    resViewRankBtn.classList.toggle('active', !isCard);
+    resViewCardBtn.setAttribute('aria-selected', String(isCard));
+    resViewRankBtn.setAttribute('aria-selected', String(!isCard));
+    resPanelCard.classList.toggle('hidden', !isCard);
+    resPanelRank.classList.toggle('hidden', isCard);
+  }
+
+  function updateResultProgress(isClear) {
+    const sc = stats.score;
+    const best = Math.max(sc, stats.bestScore || 0);
+    resBestLabel.textContent = stats.isNewRecord
+      ? `👑 BEST更新! ${best.toLocaleString()} pt`
+      : `BEST ${best.toLocaleString()} pt`;
+
+    let pct = 0;
+    if (!isClear) {
+      pct = Math.min(95, Math.round((sc / 1000) * 100));
+      resNextLabel.textContent = '🎯 0本クリアでBランク以上（1,000pt〜）';
+    } else if (sc < 1600) {
+      pct = Math.max(8, Math.min(98, Math.round(((sc - 1000) / 600) * 100)));
+      resNextLabel.textContent = `⬆️ Aランクまで あと ${(1600 - sc).toLocaleString()} pt`;
+    } else if (sc < 2200) {
+      pct = Math.max(8, Math.min(98, Math.round(((sc - 1600) / 600) * 100)));
+      resNextLabel.textContent = `⬆️ Sランクまで あと ${(2200 - sc).toLocaleString()} pt`;
+    } else if (sc < 2800) {
+      pct = Math.max(8, Math.min(98, Math.round(((sc - 2200) / 600) * 100)));
+      resNextLabel.textContent = `🔥 SSSランクまで あと ${(2800 - sc).toLocaleString()} pt`;
+    } else {
+      pct = 100;
+      resNextLabel.textContent = '✨ 最高ランク SSS 達成！';
+    }
+    resProgressFill.style.width = '0%';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        resProgressFill.style.width = `${pct}%`;
+      });
+    });
+  }
+
   function openResultModal() {
     const isClear = stats.outcome === 'clear';
     const grade = getGrade(stats.score, stats.outcome);
@@ -2558,6 +2822,16 @@
       `<span class="bonus-chip">${escapeHtml(b.label)} +${b.val.toLocaleString()}</span>`
     ).join('');
 
+    updateResultProgress(isClear);
+
+    if (stats.rank) {
+      resRankBadge.textContent = `${stats.rank}位!`;
+      resRankBadge.classList.add('show');
+    } else {
+      resRankBadge.textContent = '';
+      resRankBadge.classList.remove('show');
+    }
+
     // Name registration prompt
     const savedName = loadSavedName();
     playerNameInput.value = savedName;
@@ -2565,11 +2839,14 @@
     nameSkipBtn.style.display = '';
     if (stats.rank) {
       namePromptTitle.textContent = stats.isNewRecord
-        ? `🎉 新記録${stats.rank}位！ランキングに名前を入れますか？`
-        : `🏆 TOP5入り（${stats.rank}位）！ランキング用の名前を入れますか？`;
+        ? `🎉 新記録${stats.rank}位！名前を登録しますか？`
+        : `🏆 TOP5入り（${stats.rank}位）！名前を登録しますか？`;
     } else {
       namePromptTitle.textContent = '📝 共有カード・ランキング用の名前を入れますか？';
     }
+
+    setResultViewTab('card');
+    if (resultModalScroll) resultModalScroll.scrollTop = 0;
 
     renderResultLeaderboard(mode);
     drawResultCard();
@@ -2595,6 +2872,8 @@
   tabDaily.addEventListener('click', () => renderLeaderboard('daily'));
   resTabFree.addEventListener('click', () => renderResultLeaderboard('free'));
   resTabDaily.addEventListener('click', () => renderResultLeaderboard('daily'));
+  resViewCardBtn.addEventListener('click', () => setResultViewTab('card'));
+  resViewRankBtn.addEventListener('click', () => setResultViewTab('rank'));
 
   saveNameBtn.addEventListener('click', applyPlayerName);
   playerNameInput.addEventListener('keydown', e => {
